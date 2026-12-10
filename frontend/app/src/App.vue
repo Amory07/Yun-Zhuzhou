@@ -253,12 +253,17 @@ function softUrl(url) {
   if (!url) return ''
   return url.includes('/uploads/spots/') && url.endsWith('.jpg') ? url.replace(/\.jpg$/, '-soft.jpg') : url
 }
+function publicAssetUrl(url) {
+  if (!url || /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(url)) return url
+  const base = import.meta.env.BASE_URL || '/'
+  return `${base}${url.replace(/^\/+/, '')}`
+}
 function imgStyle(url, dark = true) {
   if (!url) return { background: themeGradient['古'] }
   const overlay = dark
     ? 'linear-gradient(180deg, rgba(10,8,7,.05) 20%, rgba(10,8,7,.68) 100%)'
     : 'linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,255,255,.38))'
-  return { backgroundImage: `${overlay}, url(${url})`, backgroundSize: 'cover', backgroundPosition: 'center' }
+  return { backgroundImage: `${overlay}, url(${publicAssetUrl(url)})`, backgroundSize: 'cover', backgroundPosition: 'center' }
 }
 function coverStyle(s) { return imgStyle(blurUrl(s.coverUrl), true) }
 function bannerStyle(s) { return imgStyle(s.coverUrl, true) }
@@ -287,7 +292,7 @@ function ichCoverStyle(i) { return imgStyle(blurUrl(ichCover(i)), true) }
 function ichCoverCardStyle(i) { return imgStyle(blurUrl(ichCover(i)), false) }
 function detailHeroStyle() {
   if (!detail.value?.spot) return {}
-  return { backgroundImage: `linear-gradient(90deg, rgba(20,15,12,.76), rgba(20,15,12,.28)), url(${softUrl(detail.value.spot.coverUrl)})`, backgroundSize: 'cover', backgroundPosition: 'center' }
+  return { backgroundImage: `linear-gradient(90deg, rgba(20,15,12,.76), rgba(20,15,12,.28)), url(${publicAssetUrl(softUrl(detail.value.spot.coverUrl))})`, backgroundSize: 'cover', backgroundPosition: 'center' }
 }
 async function loadRouteDetail(id) {
   const d = await safe(() => api.get(`/routes/${id}`))
@@ -827,7 +832,7 @@ onBeforeUnmount(() => {
             <h2>{{ t('about') }}</h2>
             <p class="muted" style="line-height:1.85">{{ spotIntro(detail.spot) }}</p>
             <div v-if="detail.spot.audioUrl" style="margin-top:10px">
-              <audio v-if="audioOk" controls :src="detail.spot.audioUrl" @error="audioOk=false" style="width:100%"></audio>
+              <audio v-if="audioOk" controls :src="publicAssetUrl(detail.spot.audioUrl)" @error="audioOk=false" style="width:100%"></audio>
               <div v-else class="muted">{{ t('audioFallback') }}</div>
             </div>
           </section>
