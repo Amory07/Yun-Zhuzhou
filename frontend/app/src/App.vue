@@ -35,7 +35,7 @@ function toggleLang() {
   lang.value = isEn.value ? 'zh' : 'en'
   localStorage.setItem('yz_lang', lang.value)
   document.documentElement.lang = isEn.value ? 'en' : 'zh-CN'
-  document.title = isEn.value ? 'Yun-Zhuzhou · Culture & Tourism' : '云-株洲 · 一部手机畅游株洲'
+  document.title = 'Yun-Zhuzhou · Explore Zhuzhou in One Phone'
 }
 
 const loading = ref(false), error = ref(''), user = ref(null)
@@ -153,7 +153,7 @@ function toggleLangFlip() {
       lang.value = isEn.value ? 'zh' : 'en'
       localStorage.setItem('yz_lang', lang.value)
       document.documentElement.lang = isEn.value ? 'en' : 'zh-CN'
-      document.title = isEn.value ? 'Yun-Zhuzhou · Culture & Tourism' : '云-株洲 · 一部手机畅游株洲'
+      document.title = 'Yun-Zhuzhou · Explore Zhuzhou in One Phone'
     }, 200),
     setTimeout(() => { langFlipping.value = false; updateNavPill() }, 460)
   ]
@@ -487,7 +487,7 @@ onMounted(async () => {
     if (path?.getTotalLength) path.style.setProperty('--len', Math.ceil(path.getTotalLength()) + 'px')
   })
   document.documentElement.lang = isEn.value ? 'en' : 'zh-CN'
-  document.title = isEn.value ? 'Yun-Zhuzhou · Culture & Tourism' : '云-株洲 · 一部手机畅游株洲'
+  document.title = 'Yun-Zhuzhou · Explore Zhuzhou in One Phone'
   // 浮条先定位，不依赖后续异步请求（任一 await 抛错都会跳过，导致浮条永远不显示）
   nextTick(onNavResize)
   window.addEventListener('resize', onNavResize)

@@ -207,16 +207,26 @@ body::after{width:560px;height:560px;right:-140px;top:42%;background:rgba(59,110
   .nav-search{min-width:140px}
 }
 @media (max-width:760px){
+  html,body{overflow-x:hidden}
   .topnav{flex-wrap:wrap;padding:12px 14px;gap:10px}
   .brand{min-width:0}
-  .navlinks{order:3;width:100%;flex-basis:100%}
-  .nav-actions{margin-left:auto}
+  /* 品牌独占首行；搜索+语言+登录放第二行；导航项横向滑动放第三行 */
+  .nav-actions{order:2;width:100%;flex-basis:100%;margin-left:0;flex-wrap:wrap}
+  .nav-search{flex:1 1 140px;min-width:0}
+  .navlinks{order:3;width:100%;flex-basis:100%;-webkit-overflow-scrolling:touch}
   .spot-grid,.wide-grid,.order-grid,.result-grid{grid-template-columns:1fr}
   .theme-grid{grid-template-columns:repeat(2,1fr)}
   .two-col{grid-template-columns:1fr}
   .hero{padding:22px}
   .hero-copy h1{font-size:34px}
   .app{padding:0 12px 28px}
+  /* 微信内置浏览器：避免 100vh 含地址栏导致底部内容被遮 */
+  .gate{min-height:100dvh}
+  .intro-mask{padding:14px}
+  .intro-card{padding:24px 20px 22px;border-radius:22px}
+  .intro-copy h2{font-size:19px}
+  .intro-copy p{font-size:12.5px}
+  .suggest-panel{min-width:0;width:100%;max-height:60vh}
 }
 
 /* 无 backdrop-filter 环境的降级：保证内容可读 */
