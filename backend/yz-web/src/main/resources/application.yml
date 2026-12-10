@@ -1,0 +1,60 @@
+server:
+  port: 8086
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: yun-zhuzhou
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL:jdbc:mysql://localhost:3306/yun_zhuzhou?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:123456}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:ossbar}
+      database: ${REDIS_DB:0}
+      timeout: 5s
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 20MB
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+  global-config:
+    db-config:
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+      id-type: auto
+
+yz:
+  jwt:
+    secret: ${YZ_JWT_SECRET:ZhuzhouYunWenlv_2026_JwtSigningKey_PleaseChange}
+    access-hours: 2
+    refresh-days: 7
+  storage:
+    dir: ${YZ_STORAGE_DIR:backend/yz-web/uploads}
+    minio-enabled: ${YZ_MINIO_ENABLED:false}
+  search:
+    es-enabled: ${YZ_ES_ENABLED:false}
+
+knife4j:
+  enable: true
+  setting:
+    language: zh-CN
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

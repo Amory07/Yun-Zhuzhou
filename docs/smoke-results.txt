@@ -1,0 +1,10 @@
+创建订单: HTTP 200 / code 0 / success orderNo=20261209140530812580
+沙箱支付: HTTP 200 / code 0 / success 
+首次核销: HTTP 200 / code 0 / success 
+重复核销: HTTP 200 / code 40004 / 核销码已使用 
+游客访问看板: HTTP 403 / code 30001 / 无接口访问权限 
+管理员访问看板: HTTP 200 / code 0 / success 
+管理员访问他人订单: HTTP 200 / code 0 / success 
+未登录个人中心: HTTP 401 / code 20002 / 请先登录 
+攻略短正文校验: HTTP 400 / code 10001 / 正文字段长度需在 50—5000 字之间，当前 1 字 
+游客查看可用券: HTTP 200 / code 0 / success 

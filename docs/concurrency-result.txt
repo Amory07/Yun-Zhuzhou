@@ -1,0 +1,6 @@
+slot_id=678
+成功=10
+库存不足=40
+其他=0
+数据库库存=sold_count	capacity	version
+10	10	10
